@@ -27,3 +27,9 @@ jobs:
           name: Geode-Mod
           path: ${{ steps.build.outputs.build-output }}/*.geode
 
+        with:
+          bindings: geode-sdk/bindings
+          bindings-ref: main
+          sdk: v6.0.0
+          combine: true
+          target: ${{ matrix.config.target }}
