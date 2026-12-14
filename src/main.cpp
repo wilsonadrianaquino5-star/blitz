@@ -12,6 +12,7 @@ using Clock = std::chrono::steady_clock;
 
 $on_mod(Loaded) {
     Store::get().load();
+    log::info("[PracticeTracker] cargado");
 }
 
 $on_mod(DataSaved) {
@@ -48,7 +49,6 @@ class $modify(TrackerPlayLayer, PlayLayer) {
 
     bool trackable() {
         if (!m_level) return false;
-        if (m_level->m_levelType == GJLevelType::Editor) return false;
         if (m_isPracticeMode && setting("ignore-practice")) return false;
         return true;
     }
@@ -76,6 +76,7 @@ class $modify(TrackerPlayLayer, PlayLayer) {
         m_fields->realTime = 0.0;
         m_fields->last = Clock::now();
         g_currentStart = m_fields->startPercent;
+        log::info("[PracticeTracker] run iniciada en {}%", m_fields->startPercent);
     }
 
     void postUpdate(float dt) {
@@ -95,6 +96,7 @@ class $modify(TrackerPlayLayer, PlayLayer) {
 
     void finishRun(float endPercent, bool completed) {
         m_fields->runOpen = false;
+        log::info("[PracticeTracker] run terminada en {:.1f}% (inicio {}%)", endPercent, m_fields->startPercent);
 
         if (this->speedLooksFake()) {
             log::warn("Run ignorada: velocidad del juego anormal");
@@ -207,6 +209,7 @@ static void onDelete() {
 class $modify(TrackerPauseLayer, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
+        log::info("[PracticeTracker] menu de pausa listo");
 
         auto menu = CCMenu::create();
         menu->setPosition({0.f, 0.f});
