@@ -1,0 +1,44 @@
+{
+	"geode": "5.10.1",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "usuario.practice-tracker",
+	"name": "Practice Tracker",
+	"version": "v1.0.0",
+	"developer": "Usuario",
+	"description": "Registra automaticamente tus runs de practica por startpos: intentos, tiempo, mejor progreso y pases.",
+	"settings": {
+		"ignore-practice": {
+			"type": "bool",
+			"name": "Ignorar modo practica",
+			"description": "No registrar runs hechas en modo practica (con checkpoints).",
+			"default": true
+		},
+		"detect-speedhack": {
+			"type": "bool",
+			"name": "Detectar speedhack",
+			"description": "Ignora las runs en las que la velocidad del juego no coincide con el reloj real.",
+			"default": true
+		},
+		"notify-pass": {
+			"type": "bool",
+			"name": "Avisar al superar un rango",
+			"default": true
+		},
+		"play-sound": {
+			"type": "bool",
+			"name": "Sonido al superar un rango",
+			"default": false
+		},
+		"streamer-mode": {
+			"type": "bool",
+			"name": "Modo streamer",
+			"description": "Oculta el nombre del nivel en las estadisticas (solo deja la primera letra).",
+			"default": false
+		}
+	}
+}
